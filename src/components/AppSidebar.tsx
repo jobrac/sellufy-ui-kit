@@ -1,0 +1,87 @@
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { cn } from "@/lib/utils";
+import {
+  LayoutDashboard,
+  Package,
+  Tags,
+  ToggleLeft,
+  Layers,
+  Image,
+  Upload,
+  Key,
+  Shield,
+  FileText,
+  Settings,
+  ChevronLeft,
+  Users,
+} from "lucide-react";
+
+const navItems = [
+  { label: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
+  { label: "Products", path: "/products", icon: Package },
+  { label: "Attributes", path: "/attributes", icon: Tags },
+  { label: "Options", path: "/options", icon: ToggleLeft },
+  { label: "Variants", path: "/variants", icon: Layers },
+  { label: "Assets", path: "/assets", icon: Image },
+  { label: "Imports", path: "/imports", icon: Upload },
+  { label: "API Keys", path: "/api-keys", icon: Key },
+  { label: "Permissions", path: "/permissions", icon: Shield },
+  { label: "Members", path: "/members", icon: Users },
+  { label: "Audit Logs", path: "/audit-logs", icon: FileText },
+  { label: "Settings", path: "/settings", icon: Settings },
+];
+
+export function AppSidebar() {
+  const [collapsed, setCollapsed] = useState(false);
+  const location = useLocation();
+
+  return (
+    <aside
+      className={cn(
+        "flex flex-col bg-sidebar text-sidebar-foreground border-r border-sidebar-border transition-all duration-200 shrink-0",
+        collapsed ? "w-16" : "w-60"
+      )}
+    >
+      {/* Logo */}
+      <div className="h-14 flex items-center px-4 border-b border-sidebar-border">
+        <Link to="/dashboard" className="flex items-center gap-2.5 overflow-hidden">
+          <div className="h-8 w-8 rounded-lg bg-sidebar-primary flex items-center justify-center text-sidebar-primary-foreground font-bold text-sm shrink-0">
+            S
+          </div>
+          {!collapsed && <span className="font-semibold text-sidebar-accent-foreground text-sm tracking-tight">Sellufy</span>}
+        </Link>
+      </div>
+
+      {/* Nav */}
+      <nav className="flex-1 py-3 px-2 space-y-0.5 overflow-y-auto">
+        {navItems.map((item) => {
+          const isActive = location.pathname.startsWith(item.path);
+          return (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={cn(
+                "flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors",
+                isActive
+                  ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                  : "text-sidebar-muted hover:text-sidebar-accent-foreground hover:bg-sidebar-accent/50"
+              )}
+            >
+              <item.icon className="h-4 w-4 shrink-0" />
+              {!collapsed && <span>{item.label}</span>}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* Collapse toggle */}
+      <button
+        onClick={() => setCollapsed(!collapsed)}
+        className="h-12 flex items-center justify-center border-t border-sidebar-border text-sidebar-muted hover:text-sidebar-accent-foreground transition-colors"
+      >
+        <ChevronLeft className={cn("h-4 w-4 transition-transform", collapsed && "rotate-180")} />
+      </button>
+    </aside>
+  );
+}
