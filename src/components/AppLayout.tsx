@@ -1,0 +1,17 @@
+import { Outlet } from "react-router-dom";
+import { AppSidebar } from "@/components/AppSidebar";
+import { TopBar } from "@/components/TopBar";
+
+export function AppLayout() {
+  return (
+    <div className="flex h-screen w-full overflow-hidden">
+      <AppSidebar />
+      <div className="flex flex-col flex-1 overflow-hidden">
+        <TopBar />
+        <main className="flex-1 overflow-y-auto p-6 bg-background">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
